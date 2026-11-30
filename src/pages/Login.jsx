@@ -1,14 +1,13 @@
 
 import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
-
 import { zodResolver } from "@hookform/resolvers/zod";
+
 import { loginschema } from "../components/formschema/loginschema";
+import "../styles/Login.css";
 
 function Login() {
-
   const navigate = useNavigate();
-
 
   const {
     register,
@@ -22,13 +21,9 @@ function Login() {
     }
   });
 
- 
   function onSubmit(data) {
-
-   
     const savedUser = localStorage.getItem("user");
 
-    
     if (!savedUser) {
       alert("Please register first!");
       navigate("/");
@@ -37,72 +32,47 @@ function Login() {
 
     const user = JSON.parse(savedUser);
 
-    
-    if (
-      user.email === data.email &&
-      user.password === data.password
-    ) {
-
-     
+    if (user.email === data.email && user.password === data.password) {
       sessionStorage.setItem("isLoggedIn", "true");
-
       alert("Login Successful!");
-
       navigate("/dashboard");
-
     } else {
-
       alert("Invalid email or password!");
-
     }
   }
 
   return (
-    <div className="login-container">
+    <div className="login-page">
+      <div className="login-decoration">
+        <h1>Welcome Back!</h1>
+        <p>Access your Mushroom Retail Management account and manage your business.</p>
+      </div>
 
-      <form
-        className="login-card"
-        onSubmit={handleSubmit(onSubmit)}
-      >
+      <div className="login-form-section">
+        <form className="login-card" onSubmit={handleSubmit(onSubmit)}>
+          <div className="login-heading">
+            <span className="login-tag">WELCOME BACK</span>
+            <h2>Login</h2>
+            <p>Enter your account details below.</p>
+          </div>
 
-        <h1>Login</h1>
+          <div className="login-form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" {...register("email")} />
+            {errors.email && <p className="login-error">{errors.email.message}</p>}
+          </div>
 
-       
-        <input
-          type="email"
-          placeholder="Enter your email"
-          {...register("email")}
-        />
+          <div className="login-form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password" {...register("password")} />
+            {errors.password && <p className="login-error">{errors.password.message}</p>}
+          </div>
 
-        {errors.email && (
-          <p className="error-message">
-            {errors.email.message}
-          </p>
-        )}
+          <button type="submit" className="login-button">Login</button>
 
-        <input
-          type="password"
-          placeholder="Enter your password"
-          {...register("password")}
-        />
-
-        {errors.password && (
-          <p className="error-message">
-            {errors.password.message}
-          </p>
-        )}
-
-        <button type="submit">
-          Login
-        </button>
-
-        <p className="form-link">
-          Don't have an account?
-          <Link to="/"> Register</Link>
-        </p>
-
-      </form>
-
+          <p className="login-footer">Don't have an account? <Link to="/">Register</Link></p>
+        </form>
+      </div>
     </div>
   );
 }

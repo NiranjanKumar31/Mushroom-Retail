@@ -1,14 +1,19 @@
+
 import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
-
 import { zodResolver } from "@hookform/resolvers/zod";
+
 import { registerschema } from "../components/formschema/registerschema";
+import "../styles/Register.css";
 
 function Register() {
-
   const navigate = useNavigate();
 
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors }
+  } = useForm({
     resolver: zodResolver(registerschema),
     defaultValues: {
       name: "",
@@ -20,37 +25,54 @@ function Register() {
 
   function onSubmit(data) {
     localStorage.setItem("user", JSON.stringify(data));
-
     alert("Registration Successful!");
     navigate("/login");
   }
 
   return (
-    <div className="register-container">
-      <form className="register-card" onSubmit={handleSubmit(onSubmit)}>
+    <div className="register-page">
+      <div className="register-decoration">
+        <h1>Mushroom Retail Management</h1>
+        <p>Manage your mushroom retail business efficiently with a simple management system.</p>
+      </div>
 
-        <h1>Register</h1>
+      <div className="register-form-section">
+        <form className="register-card" onSubmit={handleSubmit(onSubmit)}>
+          <div className="form-heading">
+            <span className="form-tag">GET STARTED</span>
+            <h2>Create Account</h2>
+            <p>Enter your details to register.</p>
+          </div>
 
-        <input type="text" placeholder="Enter your text" {...register("name")} />
-        {errors.name && <p className="error-message">{errors.name.message}</p>}
+          <div className="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your full name" {...register("name")} />
+            {errors.name && <p className="error-message">{errors.name.message}</p>}
+          </div>
 
-        <input type="email" placeholder="Enter your email" {...register("email")} />
-        {errors.email && <p className="error-message">{errors.email.message}</p>}
+          <div className="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" {...register("email")} />
+            {errors.email && <p className="error-message">{errors.email.message}</p>}
+          </div>
 
-        <input type="password" placeholder="Enter your password" {...register("password")} />
-        {errors.password && <p className="error-message">{errors.password.message}</p>}
+          <div className="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Create a password" {...register("password")} />
+            {errors.password && <p className="error-message">{errors.password.message}</p>}
+          </div>
 
-        <input type="number" placeholder="Enter your age" {...register("age")} />
-        {errors.age && <p className="error-message">{errors.age.message}</p>}
+          <div className="form-group">
+            <label>Age</label>
+            <input type="number" placeholder="Enter your age" {...register("age")} />
+            {errors.age && <p className="error-message">{errors.age.message}</p>}
+          </div>
 
-        <button type="submit">Submit</button>
+          <button type="submit" className="auth-button">Create Account</button>
 
-        <p className="form-link">
-          Already have an account?
-          <Link to="/login"> Login</Link>
-        </p>
-
-      </form>
+          <p className="auth-footer">Already have an account? <Link to="/login">Login</Link></p>
+        </form>
+      </div>
     </div>
   );
 }
