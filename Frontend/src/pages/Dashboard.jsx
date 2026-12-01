@@ -108,7 +108,7 @@ function Dashboard() {
                 <tr>
                   <td>Button Mushroom</td>
                   <td>Fresh Mushroom</td>
-                  <td>150 kg</td>
+                  <td>100 kg</td>
                   <td><span className="status available">Available</span></td>
                 </tr>
 
