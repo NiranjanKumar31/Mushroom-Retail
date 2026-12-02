@@ -10,10 +10,7 @@ function Register() {
   const navigate = useNavigate();
 
   const {
-    register,
-    handleSubmit,
-    formState: { errors }
-  } = useForm({
+    register,handleSubmit,formState: { errors }} = useForm({
     resolver: zodResolver(registerschema),
     defaultValues: {
       name: "",
