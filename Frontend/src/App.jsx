@@ -33,17 +33,15 @@ function App() {
 
         
         <Route
-          path="/"
-          element={<Register />}
+          path="/" element={<Register />}
         />
 
       
         <Route
-          path="/login"
-          element={<Login />}
+          path="/login" element={<Login />}
         />
 
-        <Route
+     <Route
           path="/dashboard"
           element={
             <ProtectedRoute>
@@ -52,10 +50,8 @@ function App() {
           }
         />
 
-     
-        <Route
-          path="*"
-          element={<Navigate to="/" replace />}
+    <Route
+          path="*" element={<Navigate to="/" replace />}
         />
 
       </Routes>
