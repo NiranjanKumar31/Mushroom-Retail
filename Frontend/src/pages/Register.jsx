@@ -19,6 +19,8 @@ function Register() {
       age: ""
     }
   });
+  
+
 
   function onSubmit(data) {
     localStorage.setItem("user", JSON.stringify(data));
@@ -32,7 +34,7 @@ function Register() {
         <h1>Mushroom Retail Management</h1>
         <p>Manage your mushroom retail business efficiently with a simple management system.</p>
       </div>
-
+       
       <div className="register-form-section">
         <form className="register-card" onSubmit={handleSubmit(onSubmit)}>
           <div className="form-heading">
