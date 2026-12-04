@@ -9,6 +9,7 @@ const loginUser =(req,res)=>{
         message:"User login route working"
     });
 };
+
 module.exports ={
     registerUser,
     loginUser
