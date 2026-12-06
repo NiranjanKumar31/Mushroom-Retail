@@ -2,7 +2,7 @@
 import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import API from "../components/formschema/api";
 import { loginschema } from "../components/formschema/loginschema";
 import "../styles/Login.css";
 
@@ -21,25 +21,35 @@ function Login() {
     }
   });
 
-  function onSubmit(data) {
-    const savedUser = localStorage.getItem("user");
+   async function onSubmit(data) {
+    try{
+      const  response =await API.post(
+        "/api/users/login",
+        data
+      );
 
-    if (!savedUser) {
-      alert("Please register first!");
-      navigate("/");
-      return;
-    }
+    
+    if (response.data.success ===true){
+      sessionStorage.setItem(
+        "token",
+        response.data.token
+      );
 
-    const user = JSON.parse(savedUser);
+      sessionStorage.setItem(
+        "user",
+        JSON.stringify(response.data.user)
+      );
 
-    if (user.email === data.email && user.password === data.password) {
-      sessionStorage.setItem("isLoggedIn", "true");
-      alert("Login Successful!");
+      alert("Login Successful");
       navigate("/dashboard");
-    } else {
-      alert("Invalid email or password!");
     }
+  }catch(error){
+    alert(
+      error.response?.data?.message ||
+      "Login failed"
+    );
   }
+}
 
   return (
     <div className="login-page">

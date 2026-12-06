@@ -13,8 +13,7 @@ import Dashboard from "./pages/Dashboard";
 
 function ProtectedRoute({ children }) {
 
-  const isLoggedIn =
-    sessionStorage.getItem("isLoggedIn") === "true";
+const isLoggedIn = !!sessionStorage.getItem("token");
 
   if (!isLoggedIn) {
     return <Navigate to="/login" replace />;
