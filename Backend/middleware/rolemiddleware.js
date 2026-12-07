@@ -12,7 +12,7 @@ const authrolemiddleware = (...allowedRoles)=>{
         // user role check panna 
         // allowedRoles = ["admin"]
         //req.user.role = "customer"
-        //["admin"].includes("customer");
+        //["admin"].includes("customer");          
 
         if(!allowedRoles.includes(req.user.role)){
             return res.status(403).json({

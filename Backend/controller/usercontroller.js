@@ -3,7 +3,7 @@ const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken");
 
 //Register user ku
-const registerUser = async (req,res)=>{
+const registerUser = async (req,res,next)=>{
     try{
         const {name,email,password,age} =req.body;
 
@@ -41,17 +41,14 @@ const registerUser = async (req,res)=>{
             message: "user registered successfully"
         });
     } catch(error){
-        res.status(500).json({
-            success: false,
-            message:error.message
-        });
+        next(error);
     }
  
 };
 
 
 //user LoginKu
-const loginUser =async (req,res)=>{
+const loginUser =async (req,res,next)=>{
     try{
         const {email,password} = req.body;
         if(!email || !password){
@@ -110,10 +107,7 @@ const loginUser =async (req,res)=>{
         });
 
     }catch(error){
-        res.status(500).json({
-            success:false,
-            message:error.message
-        });
+        next(error);
     }
 };
 
