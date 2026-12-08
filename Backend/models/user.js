@@ -20,6 +20,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         default: "customer",
         enum: ["admin", "staff", "customer"]
+    },
+    profilePhotoKey:{
+        type: String,
+        default: null
     }
 });
 

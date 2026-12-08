@@ -8,9 +8,11 @@ const {
     registerUser,
     loginUser
 } = require("../controller/authcontroller");
+const ratelimitmiddleware = require("../middleware/ratelimitmiddleware");
 
 
-router.post("/register", registerUser);
-router.post("/login", loginUser);
+
+router.post("/register",ratelimitmiddleware, registerUser);
+router.post("/login",ratelimitmiddleware, loginUser);
 
 module.exports = router;
