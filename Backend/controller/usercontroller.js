@@ -1,120 +1,37 @@
+
 const User = require("../models/user");
-const bcrypt = require("bcryptjs")
-const jwt = require("jsonwebtoken");
 
-//Register user ku
-const registerUser = async (req,res,next)=>{
-    try{
-        const {name,email,password,age} =req.body;
+// User profile handle panna
+const getProfile = async (req, res, next) => {
+    try {
+        const user = await User.findById(req.user.id)
+            .select("-password");  // admin profile visit panna password vara kudathu
 
-        if(!name || !email || !password|| age===undefined){
-            return res.status(400).json({
-                success:false,
-                message: "All fields are required"
-            });
-        }
-
-        //password check pannum already iruka nu 
-
-        const existingUser=await User.findOne({email});
-        if(existingUser){
-            return res.status(409).json({
-                success: false,
-                message: "Email already registered"
-            });
-        }
-
-        const hashedPassword =await bcrypt.hash(password,10);
-
-        //NewUser Ku 
-        const newUser =new User({
-            name,
-            email,
-            password: hashedPassword,
-            age
-        });
-        // user save pannanum in mongodb
-        await newUser.save();
-
-        res.status(201).json({
-            success: true,
-            message: "user registered successfully"
-        });
-    } catch(error){
-        next(error);
-    }
- 
-};
-
-
-//user LoginKu
-const loginUser =async (req,res,next)=>{
-    try{
-        const {email,password} = req.body;
-        if(!email || !password){
-            return res.status(400).json({
-                success:false,
-                message : "Email and password needed"
-            });
-        }
-
-        //user ra mongodb la check panna
-        const user =await User.findOne({email});
-        
-        if(!user){
+        if (!user) {
             return res.status(404).json({
-                success:false,
-                message:"User not found"
+                success: false,
+                message: "User not found"
             });
         }
-        // password convert to hashpassword panni tu check pannanum
-        const isPasswordValid =await bcrypt.compare(
-            password,
-            user.password
-        );
-
-        if(!isPasswordValid){
-            return res.status(401).json({
-                success:false,
-                message:"Invalid email or password"
-            });
-        }
-
-        // token generate pannurom
-        const token =jwt.sign(
-            {
-                id : user._id,
-                role :user.role
-            },
-            process.env.JWT_SECRET,
-            {
-                expiresIn: "1d"
-            }
-        );
-
-        //successful login reponse send panna
         res.status(200).json({
-            success :true,
-            message :"Login successful",
-            token,
-            user: {
-                id :user._id,
-                name: user.name,
-                email:user.email,
-                age:user.age,
-                role:user.role
-            }
+            success: true,
+            message: "Profile fetched successfully",
+            user
         });
 
-    }catch(error){
+    } catch (error) {
         next(error);
     }
 };
 
+const getAdmin = (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Welcome admin"
+    });
+};
 
-
-
-module.exports ={
-    registerUser,
-    loginUser
+module.exports = {
+    getProfile,
+    getAdmin
 };

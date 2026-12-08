@@ -1,37 +1,25 @@
-const authmiddleware =require("../middleware/authmiddleware");
+
 const express = require("express");
 const router = express.Router();
+const authmiddleware = require("../middleware/authmiddleware");
 const authrolemiddleware = require("../middleware/rolemiddleware");
 
 const {
-    registerUser,
-    loginUser
+    getProfile,
+    getAdmin
 } = require("../controller/usercontroller");
 
-
-router.post("/register", registerUser);
-router.post("/login", loginUser);
-
-router.get("/profile",authmiddleware,(req,res)=>{
-    res.status(200).json({
-        success:true,
-        message :"Authentication successful",
-        user:req.user
-    });
-});
+router.get(
+    "/profile",
+    authmiddleware,
+    getProfile
+);
 
 router.get(
     "/admin",
     authmiddleware,
     authrolemiddleware("admin"),
-    (req,res)=>{
-        res.status(200).json({
-            success :true,
-            message :"welcome admin"
-        });
-    }
+    getAdmin
 );
 
-
 module.exports = router;
-
