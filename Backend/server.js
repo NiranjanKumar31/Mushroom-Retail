@@ -10,8 +10,14 @@ const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware");
 const connectDB = require("./config/db");
 
 const app = express();
+const allowedorigins = [
+    "http://localhost:5173",
+    "https://mushroom-retail.vercel.app"
+];
 
-app.use(cors());
+app.use(cors({
+    origin: allowedorigins
+}));
 app.use(express.json());
 
 app.use("/api/users", userRoutes);
