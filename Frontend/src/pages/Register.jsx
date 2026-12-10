@@ -53,7 +53,7 @@ function Register() {
           <div className="form-heading">
             <span className="form-tag">GET STARTED</span>
             <h2>Create Account</h2>
-            <p>Enter your details to register.</p>
+            <p>Enter your details to register</p>
           </div>
 
           <div className="form-group">

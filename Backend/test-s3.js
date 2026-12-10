@@ -20,7 +20,7 @@ const testConnection = async () => {
     );
     console.log("Test file deleted successfully!");
   } catch (error) {
-    console.error("S3 connection failed:", error);
+    console.error("S3 connection failed:", error);  
   }
 };
 testConnection();

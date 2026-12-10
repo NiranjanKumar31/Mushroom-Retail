@@ -25,6 +25,7 @@ router.get(
     authrolemiddleware("admin"),
     getAdmin
 );
+
 router.post(
     "/upload-profile-photo",
     authmiddleware,
